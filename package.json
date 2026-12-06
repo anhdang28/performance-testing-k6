@@ -1,0 +1,28 @@
+{
+  "name": "performance-testing-k6",
+  "version": "1.0.0",
+  "description": "MiniShop performance testing repository with Grafana k6 scripts, controllable backend bottlenecks, SLO gate evaluator, and local Node.js load harness.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node target-app/server.mjs",
+    "start:slow-db": "BOTTLENECK_MODE=slow_db node target-app/server.mjs",
+    "start:pool-exhaust": "BOTTLENECK_MODE=pool_exhaust node target-app/server.mjs",
+    "load:local": "node scripts/local-load-runner.mjs",
+    "verify": "node scripts/validate-repo.mjs",
+    "test": "npm run verify && node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "performance-testing",
+    "k6",
+    "load-testing",
+    "stress-testing",
+    "spike-testing",
+    "soak-testing",
+    "slo",
+    "qa"
+  ],
+  "license": "MIT"
+}

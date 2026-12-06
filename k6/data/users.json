@@ -1,0 +1,12 @@
+[
+  { "buyerId": "BUYER-01", "email": "buyer-01@minishop.test", "password": "PerfPass!2026", "tier": "vip" },
+  { "buyerId": "BUYER-02", "email": "buyer-02@minishop.test", "password": "PerfPass!2026", "tier": "vip" },
+  { "buyerId": "BUYER-03", "email": "buyer-03@minishop.test", "password": "PerfPass!2026", "tier": "vip" },
+  { "buyerId": "BUYER-04", "email": "buyer-04@minishop.test", "password": "PerfPass!2026", "tier": "standard" },
+  { "buyerId": "BUYER-05", "email": "buyer-05@minishop.test", "password": "PerfPass!2026", "tier": "standard" },
+  { "buyerId": "BUYER-06", "email": "buyer-06@minishop.test", "password": "PerfPass!2026", "tier": "standard" },
+  { "buyerId": "BUYER-07", "email": "buyer-07@minishop.test", "password": "PerfPass!2026", "tier": "standard" },
+  { "buyerId": "BUYER-08", "email": "buyer-08@minishop.test", "password": "PerfPass!2026", "tier": "standard" },
+  { "buyerId": "BUYER-09", "email": "buyer-09@minishop.test", "password": "PerfPass!2026", "tier": "standard" },
+  { "buyerId": "BUYER-10", "email": "buyer-10@minishop.test", "password": "PerfPass!2026", "tier": "standard" }
+]

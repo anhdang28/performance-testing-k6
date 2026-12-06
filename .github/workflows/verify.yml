@@ -1,0 +1,68 @@
+name: Verify Performance Testing Harness & k6 Smoke
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-k6-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run repository validator and Node.js test suite
+        run: npm test
+
+      - name: Run local HTTP load runner bottleneck comparison
+        run: npm run load:local
+
+      - name: Setup Grafana k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run Grafana k6 smoke & multi-scenario tests against MiniShop target server
+        shell: bash
+        run: |
+          set -euo pipefail
+          node target-app/server.mjs &
+          SERVER_PID=$!
+          trap "kill ${SERVER_PID} 2>/dev/null || true" EXIT
+
+          echo "Waiting for MiniShop /health endpoint..."
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:3000/health >/dev/null; then
+              echo "MiniShop target server is ready."
+              break
+            fi
+            sleep 0.5
+          done
+
+          curl -sf http://127.0.0.1:3000/health
+          echo ""
+
+          BASE_URL=http://127.0.0.1:3000 k6 run k6/smoke.js | tee k6-smoke-output.md
+          BASE_URL=http://127.0.0.1:3000 CI_SMOKE=1 PERF_RUN_ID=ci-multi-scenario k6 run k6/multi-scenario.js | tee k6-multi-scenario-output.md
+
+          {
+            echo "## MiniShop Performance CI Summary"
+            echo ""
+            echo "- Repository validator & 10 Node.js harness tests: **PASS**"
+            echo "- Grafana k6 Smoke Test (\`k6/smoke.js\`): **PASS**"
+            echo "- Grafana k6 Multi-Scenario Test (\`k6/multi-scenario.js\` with \`CI_SMOKE=1\`): **PASS**"
+            echo ""
+            cat k6-smoke-output.md
+            echo ""
+            cat k6-multi-scenario-output.md
+          } >> "$GITHUB_STEP_SUMMARY"

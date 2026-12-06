@@ -1,0 +1,12 @@
+[
+  { "sku": "SKU-001", "name": "Ao Thun Cotton MiniShop", "category": "apparel", "searchTerm": "ao" },
+  { "sku": "SKU-002", "name": "Ao Khoac Gio MiniShop", "category": "apparel", "searchTerm": "khoac" },
+  { "sku": "SKU-003", "name": "Ao So Mi Linen Minimal", "category": "apparel", "searchTerm": "linen" },
+  { "sku": "SKU-004", "name": "Quan Jeans Slim Fit", "category": "apparel", "searchTerm": "quan" },
+  { "sku": "SKU-005", "name": "Quan Short Kaki Travel", "category": "apparel", "searchTerm": "kaki" },
+  { "sku": "SKU-006", "name": "Giay Sneaker Runner Air", "category": "footwear", "searchTerm": "giay" },
+  { "sku": "SKU-007", "name": "Giay Loafer Da Classic", "category": "footwear", "searchTerm": "loafer" },
+  { "sku": "SKU-008", "name": "Balo Laptop Chongsoc 15in", "category": "accessories", "searchTerm": "balo" },
+  { "sku": "SKU-009", "name": "Tui Tote Canvas MiniShop", "category": "accessories", "searchTerm": "tote" },
+  { "sku": "SKU-010", "name": "Mu Luoi Trai Sport", "category": "accessories", "searchTerm": "mu" }
+]
