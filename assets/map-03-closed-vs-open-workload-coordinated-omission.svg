@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="title-p3 desc-p3">
+  <title id="title-p3">Bản đồ So sánh Closed Workload vs Open Workload, Coordinated Omission và Vòng đời k6</title>
+  <desc id="desc-p3">So sánh mô hình Closed Workload (ramping-vus) dễ dính Coordinated Omission với Open Workload (constant-arrival-rate) và 4 giai đoạn vòng đời k6.</desc>
+  <defs>
+    <linearGradient id="bg-p3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <marker id="arrow-p3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="680" rx="18" fill="url(#bg-p3)"/>
+  <rect x="0" y="0" width="1200" height="6" rx="3" fill="#A78BFA"/>
+
+  <!-- Header -->
+  <text x="48" y="54" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700">CLOSED VS OPEN WORKLOAD · COORDINATED OMISSION &amp; VÒNG ĐỜI k6</text>
+  <text x="48" y="80" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">Chọn sai Executor có thể làm giảm nhịp gửi tải đúng lúc server đang chậm — che giấu hoàn toàn độ trễ xếp hàng thực tế!</text>
+
+  <!-- Left: Closed Workload -->
+  <rect x="48" y="106" width="538" height="354" rx="14" fill="#1F1215" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="72" y="138" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700">CLOSED WORKLOAD (ramping-vus / constant-vus)</text>
+  <text x="72" y="160" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12.5">VU phải chờ xong request trước mới gửi request tiếp theo</text>
+
+  <rect x="72" y="178" width="490" height="148" rx="10" fill="#0F172A" stroke="#78350F"/>
+  <text x="88" y="204" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Cái bẫy Coordinated Omission xảy ra khi Server bị chậm:</text>
+  <rect x="88" y="220" width="60" height="28" rx="5" fill="#10B981"/>
+  <text x="118" y="239" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Req #1</text>
+  <rect x="154" y="220" width="210" height="28" rx="5" fill="#EF4444"/>
+  <text x="259" y="239" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">Server chậm 3 giây (VU ĐỨNG CHỜ!)</text>
+  <rect x="370" y="220" width="60" height="28" rx="5" fill="#10B981"/>
+  <text x="400" y="239" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Req #2</text>
+  <text x="88" y="274" fill="#FCA5A5" font-family="system-ui, sans-serif" font-size="12">→ Hệ quả: Thay vì gửi 10 req/s, VU chỉ gửi 0.3 req/s lúc server yếu!</text>
+  <text x="88" y="296" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">→ Báo cáo bỏ quên hàng loạt request lẽ ra đã phải xếp hàng chờ.</text>
+
+  <text x="72" y="356" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Khi nào NÊN dùng Closed Workload?</text>
+  <text x="72" y="380" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Số lượng người dùng đồng thời bị giới hạn cứng (ví dụ: tổng đài nội bộ).</text>
+  <text x="72" y="402" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Luồng duyệt trang tự nhiên có Think Time (browse_catalog trong Repo).</text>
+  <text x="72" y="432" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">Script áp dụng: k6/load.js · browse_catalog (k6/multi-scenario.js)</text>
+
+  <!-- Right: Open Workload -->
+  <rect x="614" y="106" width="538" height="354" rx="14" fill="#0B2219" stroke="#10B981" stroke-width="1.5"/>
+  <text x="638" y="138" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700">OPEN WORKLOAD (constant-arrival-rate)</text>
+  <text x="638" y="160" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12.5">Giữ đúng nhịp RPS bất kể Server nhanh hay chậm (khách mới vẫn ùa vào!)</text>
+
+  <rect x="638" y="178" width="490" height="148" rx="10" fill="#0F172A" stroke="#065F46"/>
+  <text x="654" y="204" fill="#34D399" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Đo trung thực áp lực Production &amp; Flash Sale:</text>
+  <rect x="654" y="220" width="84" height="28" rx="5" fill="#0284C7"/>
+  <text x="696" y="239" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">t=0s: Req</text>
+  <rect x="748" y="220" width="84" height="28" rx="5" fill="#0284C7"/>
+  <text x="790" y="239" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">t=1s: Req</text>
+  <rect x="842" y="220" width="84" height="28" rx="5" fill="#0284C7"/>
+  <text x="884" y="239" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">t=2s: Req</text>
+  <rect x="936" y="220" width="84" height="28" rx="5" fill="#0284C7"/>
+  <text x="978" y="239" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">t=3s: Req</text>
+  <text x="654" y="274" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="12">→ k6 tự cấp thêm VU (tới maxVUs) để giữ nguyên nhịp RPS cam kết.</text>
+  <text x="654" y="296" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">→ Nếu hết maxVUs, cảnh báo dropped_iterations lập tức lộ rõ!</text>
+
+  <text x="638" y="356" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Khi nào BẮT BUỘC dùng Open Workload?</text>
+  <text x="638" y="380" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Public E-commerce API, Checkout Flash Sale, Payment Gateway.</text>
+  <text x="638" y="402" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Soak Test đo ổn định dài hạn (tránh server chậm tự giảm tải).</text>
+  <text x="638" y="432" fill="#A7F3D0" font-family="system-ui, sans-serif" font-size="11.5">Script áp dụng: k6/soak.js · checkout_flow (k6/multi-scenario.js)</text>
+
+  <!-- Bottom: 4-Stage k6 Lifecycle -->
+  <rect x="48" y="484" width="1104" height="168" rx="14" fill="#111827" stroke="#A78BFA" stroke-width="1.4"/>
+  <text x="72" y="514" fill="#C4B5FD" font-family="system-ui, sans-serif" font-size="14" font-weight="700">VÒNG ĐỜI 4 GIAI ĐOẠN CỦA MỘT SCRIPT k6 CHUẨN PRODUCTION</text>
+
+  <rect x="72" y="532" width="234" height="100" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="88" y="556" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. INIT (1 lần / VU)</text>
+  <text x="88" y="578" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">SharedArray + Options</text>
+  <text x="88" y="598" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">Đọc users.json / skus.json</text>
+  <text x="88" y="616" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">1 lần duy nhất → Tiết kiệm RAM</text>
+
+  <line x1="306" y1="582" x2="338" y2="582" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-p3)"/>
+
+  <rect x="344" y="532" width="234" height="100" rx="10" fill="#1E293B" stroke="#10B981" stroke-width="1.3"/>
+  <text x="360" y="556" fill="#34D399" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. SETUP() (1 lần đầu)</text>
+  <text x="360" y="578" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Login Auth Token Pool</text>
+  <text x="360" y="598" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">POST /api/auth/login lấy JWT</text>
+  <text x="360" y="616" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Sinh mã định danh X-Perf-Run-Id</text>
+
+  <line x1="578" y1="582" x2="610" y2="582" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-p3)"/>
+
+  <rect x="616" y="532" width="234" height="100" rx="10" fill="#1E293B" stroke="#FBBF24" stroke-width="1.3"/>
+  <text x="632" y="556" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="12" font-weight="700">3. VU CODE (Lặp song song)</text>
+  <text x="632" y="578" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Gửi tải + Đo Per-Endpoint</text>
+  <text x="632" y="598" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">Gắn tag endpoint:checkout</text>
+  <text x="632" y="616" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Kiểm check() &amp; Custom Metrics</text>
+
+  <line x1="850" y1="582" x2="882" y2="582" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-p3)"/>
+
+  <rect x="888" y="532" width="240" height="100" rx="10" fill="#1E293B" stroke="#A78BFA" stroke-width="1.3"/>
+  <text x="904" y="556" fill="#C4B5FD" font-family="system-ui, sans-serif" font-size="12" font-weight="700">4. TEARDOWN() (1 lần cuối)</text>
+  <text x="904" y="578" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Scoped Cleanup + Summary</text>
+  <text x="904" y="598" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">POST /qa/perf-cleanup theo ID</text>
+  <text x="904" y="616" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Không để rác dữ liệu Staging!</text>
+</svg>

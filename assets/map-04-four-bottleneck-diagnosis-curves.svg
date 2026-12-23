@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="title-p4 desc-p4">
+  <title id="title-p4">Bản đồ Chẩn đoán 4 Loại Bottleneck Kinh điển (Client k6 ↔ Server /metrics)</title>
+  <desc id="desc-p4">Đối chiếu triệu chứng phía k6 và nguyên nhân gốc phía /metrics cho 4 lỗi: slow_db, pool_exhaust, memory_leak và Load Generator Saturation Trap.</desc>
+  <defs>
+    <linearGradient id="bg-p4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="680" rx="18" fill="url(#bg-p4)"/>
+  <rect x="0" y="0" width="1200" height="6" rx="3" fill="#F59E0B"/>
+
+  <!-- Header -->
+  <text x="48" y="54" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700">CHẨN ĐOÁN 4 LOẠI BOTTLENECK KINH ĐIỂN (TWO-SIDED CORRELATION)</text>
+  <text x="48" y="80" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">Client k6 cho thấy TRIỆU CHỨNG — Server /metrics chỉ điểm NGUYÊN NHÂN GỐC RỄ (Chạy thử trực tiếp bằng BOTTLENECK_MODE=...)</text>
+
+  <!-- Card 1: slow_db -->
+  <rect x="48" y="106" width="538" height="260" rx="14" fill="#111827" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="72" y="138" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="15" font-weight="700">1. SLOW DB QUERY (BOTTLENECK_MODE=slow_db)</text>
+  <text x="72" y="160" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Thiếu Index / Full Table Scan / N+1 Query</text>
+  <rect x="72" y="176" width="234" height="106" rx="10" fill="#1E293B" stroke="#475569"/>
+  <text x="86" y="198" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Triệu chứng phía k6:</text>
+  <text x="86" y="220" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5">• http_req_waiting (TTFB) vọt</text>
+  <text x="86" y="240" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5">• p95/p99 tăng cao, RPS tụt</text>
+  <text x="86" y="260" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="11.5">• HTTP 200 (chưa văng 503)</text>
+  <rect x="320" y="176" width="242" height="106" rx="10" fill="#1E293B" stroke="#F59E0B"/>
+  <text x="334" y="198" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Xác nhận tại /metrics:</text>
+  <text x="334" y="220" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5">• avgDbQueryMs tăng 45–95ms</text>
+  <text x="334" y="240" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5">• poolExhaustedCount = 0</text>
+  <text x="334" y="260" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">• heapUsedMb phẳng ổn định</text>
+  <text x="72" y="314" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="12" font-weight="600">→ Hướng xử lý: EXPLAIN ANALYZE, thêm Composite Index, Redis cache.</text>
+  <text x="72" y="340" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">Kiểm chứng tự động trong Lab: PERF-04 (tests/perf-harness.test.mjs)</text>
+
+  <!-- Card 2: pool_exhaust -->
+  <rect x="614" y="106" width="538" height="260" rx="14" fill="#111827" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="638" y="138" fill="#F87171" font-family="system-ui, sans-serif" font-size="15" font-weight="700">2. DB POOL EXHAUSTION (BOTTLENECK_MODE=pool_exhaust)</text>
+  <text x="638" y="160" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Cạn kết nối DB dưới tải đồng thời cao</text>
+  <rect x="638" y="176" width="234" height="106" rx="10" fill="#1E293B" stroke="#475569"/>
+  <text x="652" y="198" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Triệu chứng phía k6:</text>
+  <text x="652" y="220" fill="#FCA5A5" font-family="system-ui, sans-serif" font-size="11.5">• Hàng loạt HTTP 503 đột ngột</text>
+  <text x="652" y="240" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5">• http_req_failed vượt ngưỡng</text>
+  <text x="652" y="260" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5">• Xuất hiện ngay tại điểm gãy</text>
+  <rect x="886" y="176" width="242" height="106" rx="10" fill="#1E293B" stroke="#EF4444"/>
+  <text x="900" y="198" fill="#FCA5A5" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Xác nhận tại /metrics:</text>
+  <text x="900" y="220" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5">• activeDbConns == maxDbConns</text>
+  <text x="900" y="240" fill="#FCA5A5" font-family="system-ui, sans-serif" font-size="11.5">• poolExhaustedCount tăng mạnh</text>
+  <text x="900" y="260" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">• Thời gian chờ hàng đợi tăng</text>
+  <text x="638" y="314" fill="#FCA5A5" font-family="system-ui, sans-serif" font-size="12" font-weight="600">→ Hướng xử lý: Tune pool size/timeout, đóng connection trong finally, PgBouncer.</text>
+  <text x="638" y="340" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">Kiểm chứng tự động trong Lab: PERF-05 (tests/perf-harness.test.mjs)</text>
+
+  <!-- Card 3: memory_leak -->
+  <rect x="48" y="388" width="538" height="264" rx="14" fill="#111827" stroke="#A78BFA" stroke-width="1.5"/>
+  <text x="72" y="420" fill="#C4B5FD" font-family="system-ui, sans-serif" font-size="15" font-weight="700">3. MEMORY LEAK (BOTTLENECK_MODE=memory_leak)</text>
+  <text x="72" y="442" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Cache không giới hạn / giữ tham chiếu — Smoke &amp; Load đều XANH giả!</text>
+  <rect x="72" y="458" width="234" height="106" rx="10" fill="#1E293B" stroke="#475569"/>
+  <text x="86" y="480" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Triệu chứng phía k6:</text>
+  <text x="86" y="502" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="11.5">• 10 phút đầu hoàn toàn xanh</text>
+  <text x="86" y="522" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5">• Sau vài giờ xuất hiện gai GC</text>
+  <text x="86" y="542" fill="#FCA5A5" font-family="system-ui, sans-serif" font-size="11.5">• Crash OOMKilled lúc nửa đêm</text>
+  <rect x="320" y="458" width="242" height="106" rx="10" fill="#1E293B" stroke="#A78BFA"/>
+  <text x="334" y="480" fill="#DDD6FE" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Xác nhận tại /metrics:</text>
+  <text x="334" y="502" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5">• retainedLeakEntries tăng đều</text>
+  <text x="334" y="522" fill="#DDD6FE" font-family="system-ui, sans-serif" font-size="11.5">• heapUsedMb dốc lên đơn điệu</text>
+  <text x="334" y="542" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">• Không tụt xuống sau GC cycle</text>
+  <text x="72" y="596" fill="#DDD6FE" font-family="system-ui, sans-serif" font-size="12" font-weight="600">→ Hướng xử lý: Chạy Soak Test (Open Workload), dùng LRU Cache có TTL/maxSize.</text>
+  <text x="72" y="622" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">Kiểm chứng tự động trong Lab: PERF-06 (tests/perf-harness.test.mjs)</text>
+
+  <!-- Card 4: Load Generator Saturation Trap -->
+  <rect x="614" y="388" width="538" height="264" rx="14" fill="#111827" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="638" y="420" fill="#7DD3FC" font-family="system-ui, sans-serif" font-size="15" font-weight="700">4. LOAD GENERATOR SATURATION TRAP (LỖI TỪ MÁY TEST)</text>
+  <text x="638" y="442" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Máy chạy k6 quá tải CPU/RAM/ulimit trước cả Server mục tiêu!</text>
+  <rect x="638" y="458" width="234" height="106" rx="10" fill="#1E293B" stroke="#475569"/>
+  <text x="652" y="480" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Dấu hiệu nghi ngờ:</text>
+  <text x="652" y="502" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5">• k6 báo latency rất cao</text>
+  <text x="652" y="522" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5">• dropped_iterations tăng cao</text>
+  <text x="652" y="542" fill="#FCA5A5" font-family="system-ui, sans-serif" font-size="11.5">• Lỗi "too many open files"</text>
+  <rect x="886" y="458" width="242" height="106" rx="10" fill="#1E293B" stroke="#38BDF8"/>
+  <text x="900" y="480" fill="#7DD3FC" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Đối chiếu Server:</text>
+  <text x="900" y="502" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="11.5">• CPU/RAM Server rảnh (&lt;25%)</text>
+  <text x="900" y="522" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="11.5">• Log Server phản hồi 15ms</text>
+  <text x="900" y="542" fill="#FCA5A5" font-family="system-ui, sans-serif" font-size="11.5">• CPU máy chạy k6 chạm 100%</text>
+  <text x="638" y="596" fill="#7DD3FC" font-family="system-ui, sans-serif" font-size="12" font-weight="600">→ Phòng tránh: Dùng SharedArray, tăng ulimit -n 65535, giám sát máy k6.</text>
+  <text x="638" y="622" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">Chi tiết Runbook: docs/04-bottleneck-diagnosis.md &amp; docs/07</text>
+</svg>

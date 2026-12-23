@@ -1,5 +1,7 @@
 # 01 — Performance Testing Foundations for QA Engineers
 
+![Bản đồ 5 Hình dạng Tải và Lộ trình Performance Testing k6](../assets/map-01-five-load-profiles-and-roadmap.svg)
+
 > **Mục tiêu chương này:** Xây dựng tư duy kỹ thuật vững chắc cho QA Engineer khi bước vào Performance Engineering — phân biệt chính xác 5 loại kiểm thử hiệu năng, hiểu lý do **Average Latency đánh lừa người đọc**, nắm vững **Little's Law** cùng vai trò của **Think Time (`sleep()`)**, và chuẩn bị sẵn các câu trả lời sắc bén cho vòng phỏng vấn Senior/Staff QA.
 
 ---

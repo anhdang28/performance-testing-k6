@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="title-p1 desc-p1">
+  <title id="title-p1">Bản đồ 5 Hình dạng Tải (Smoke, Load, Stress, Spike, Soak) và Lộ trình Performance Testing k6</title>
+  <desc id="desc-p1">Minh họa trực quan 5 đồ thị lưu lượng của Smoke, Load, Stress, Spike và Soak test cùng lộ trình 7 chương và 6 kịch bản k6 trên MiniShop.</desc>
+  <defs>
+    <linearGradient id="bg-p1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="bar-p1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="680" rx="18" fill="url(#bg-p1)"/>
+  <rect x="0" y="0" width="1200" height="6" rx="3" fill="url(#bar-p1)"/>
+
+  <!-- Header -->
+  <text x="48" y="54" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="700">5 HÌNH DẠNG TẢI CỐT LÕI &amp; LỘ TRÌNH PERFORMANCE TESTING (k6)</text>
+  <text x="48" y="80" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">Mỗi loại test trả lời 1 câu hỏi kỹ thuật riêng trên MiniShop — Nhìn hình dạng tải để chọn đúng kịch bản trong 10 giây</text>
+  <rect x="942" y="34" width="210" height="34" rx="17" fill="#4C1D95" fill-opacity="0.55" stroke="#A78BFA" stroke-width="1.2"/>
+  <text x="1047" y="56" text-anchor="middle" fill="#DDD6FE" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Grafana k6 + Live CI</text>
+
+  <!-- Section 1: 5 Load Profile Mini-Charts -->
+  <text x="48" y="122" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1">1. SO SÁNH 5 HÌNH DẠNG TẢI (TRAFFIC PROFILES — TRỤC ĐỨNG: VUs/RPS · TRỤC NGANG: THỜI GIAN)</text>
+
+  <!-- Card 1: Smoke -->
+  <rect x="48" y="138" width="208" height="248" rx="14" fill="#111827" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="64" y="166" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="14" font-weight="700">1. SMOKE TEST</text>
+  <text x="64" y="185" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">k6/smoke.js · 1–5 VUs</text>
+  <rect x="64" y="198" width="176" height="84" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <line x1="76" y1="270" x2="228" y2="270" stroke="#475569" stroke-width="1"/>
+  <line x1="76" y1="208" x2="76" y2="270" stroke="#475569" stroke-width="1"/>
+  <polyline points="76,270 84,254 220,254 226,270" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linejoin="round"/>
+  <text x="64" y="308" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Kiểm tra khỏe mạnh</text>
+  <text x="64" y="328" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">• Script &amp; Auth chạy sạch</text>
+  <text x="64" y="348" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">• Làm cổng PR CI Gate</text>
+  <text x="64" y="368" fill="#7DD3FC" font-family="system-ui, sans-serif" font-size="11">Thời lượng: 30s – 2 phút</text>
+
+  <!-- Card 2: Load -->
+  <rect x="272" y="138" width="208" height="248" rx="14" fill="#111827" stroke="#10B981" stroke-width="1.5"/>
+  <text x="288" y="166" fill="#34D399" font-family="system-ui, sans-serif" font-size="14" font-weight="700">2. LOAD TEST</text>
+  <text x="288" y="185" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">k6/load.js · 1x Peak</text>
+  <rect x="288" y="198" width="176" height="84" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <line x1="300" y1="270" x2="452" y2="270" stroke="#475569" stroke-width="1"/>
+  <line x1="300" y1="208" x2="300" y2="270" stroke="#475569" stroke-width="1"/>
+  <polyline points="300,270 334,226 418,226 450,270" fill="none" stroke="#10B981" stroke-width="3" stroke-linejoin="round"/>
+  <text x="288" y="308" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Đạt SLO giờ cao điểm</text>
+  <text x="288" y="328" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">• Ramp-up → Steady → Down</text>
+  <text x="288" y="348" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">• Bắt bệnh slow_db sớm</text>
+  <text x="288" y="368" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="11">Thời lượng: 10 – 30 phút</text>
+
+  <!-- Card 3: Stress -->
+  <rect x="496" y="138" width="208" height="248" rx="14" fill="#111827" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="512" y="166" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="14" font-weight="700">3. STRESS TEST</text>
+  <text x="512" y="185" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">k6/stress.js · 2x–3x+</text>
+  <rect x="512" y="198" width="176" height="84" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <line x1="524" y1="270" x2="676" y2="270" stroke="#475569" stroke-width="1"/>
+  <line x1="524" y1="208" x2="524" y2="270" stroke="#475569" stroke-width="1"/>
+  <polyline points="524,270 546,252 568,252 586,236 608,236 626,216 654,216 672,270" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="640" cy="216" r="5" fill="#EF4444"/>
+  <text x="512" y="308" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Tìm điểm gãy hệ thống</text>
+  <text x="512" y="328" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">• Tăng bậc thang vượt đỉnh</text>
+  <text x="512" y="348" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">• Bắt pool_exhaust (503)</text>
+  <text x="512" y="368" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="11">Thời lượng: 15 – 45 phút</text>
+
+  <!-- Card 4: Spike -->
+  <rect x="720" y="138" width="208" height="248" rx="14" fill="#111827" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="736" y="166" fill="#F87171" font-family="system-ui, sans-serif" font-size="14" font-weight="700">4. SPIKE TEST</text>
+  <text x="736" y="185" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">k6/spike.js · Flash Sale</text>
+  <rect x="736" y="198" width="176" height="84" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <line x1="748" y1="270" x2="900" y2="270" stroke="#475569" stroke-width="1"/>
+  <line x1="748" y1="208" x2="748" y2="270" stroke="#475569" stroke-width="1"/>
+  <polyline points="748,270 762,256 792,256 804,210 834,210 846,256 888,256 896,270" fill="none" stroke="#EF4444" stroke-width="3" stroke-linejoin="round"/>
+  <text x="736" y="308" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Đột biến 5x–10x bất ngờ</text>
+  <text x="736" y="328" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">• Mô phỏng 00:00 Flash Sale</text>
+  <text x="736" y="348" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">• Kiểm khả năng tự hồi phục</text>
+  <text x="736" y="368" fill="#FCA5A5" font-family="system-ui, sans-serif" font-size="11">Thời lượng: 5 – 15 phút</text>
+
+  <!-- Card 5: Soak -->
+  <rect x="944" y="138" width="208" height="248" rx="14" fill="#111827" stroke="#A78BFA" stroke-width="1.5"/>
+  <text x="960" y="166" fill="#C4B5FD" font-family="system-ui, sans-serif" font-size="14" font-weight="700">5. SOAK / ENDURANCE</text>
+  <text x="960" y="185" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">k6/soak.js · Open Rate</text>
+  <rect x="960" y="198" width="176" height="84" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <line x1="972" y1="270" x2="1124" y2="270" stroke="#475569" stroke-width="1"/>
+  <line x1="972" y1="208" x2="972" y2="270" stroke="#475569" stroke-width="1"/>
+  <polyline points="972,270 986,232 1110,232 1122,270" fill="none" stroke="#A78BFA" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="986" y1="264" x2="1110" y2="216" stroke="#F43F5E" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="960" y="308" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Bắt rò rỉ theo thời gian</text>
+  <text x="960" y="328" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">• Chạy bền bỉ nhiều giờ</text>
+  <text x="960" y="348" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11.5">• Bắt memory_leak &amp; GC pause</text>
+  <text x="960" y="368" fill="#DDD6FE" font-family="system-ui, sans-serif" font-size="11">Thời lượng: 2 – 12+ giờ</text>
+
+  <!-- Section 2: 7-Chapter Roadmap + Multi-Scenario -->
+  <text x="48" y="424" fill="#34D399" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1">2. LỘ TRÌNH 7 CHƯƠNG &amp; HỆ SINH THÁI KIỂM CHỨNG TRONG REPO</text>
+
+  <rect x="48" y="440" width="262" height="92" rx="12" fill="#172033" stroke="#334155" stroke-width="1.3"/>
+  <text x="64" y="464" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">CH.01 – CH.02 · NỀN TẢNG &amp; SLO</text>
+  <text x="64" y="486" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Percentiles &amp; Workload Model</text>
+  <text x="64" y="506" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">Average Lie, Little's Law, SLI/SLO/SLA</text>
+
+  <rect x="328" y="440" width="262" height="92" rx="12" fill="#172033" stroke="#334155" stroke-width="1.3"/>
+  <text x="344" y="464" fill="#A78BFA" font-family="system-ui, sans-serif" font-size="12" font-weight="700">CH.03 · KIẾN TRÚC k6</text>
+  <text x="344" y="486" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Executors &amp; Thresholds</text>
+  <text x="344" y="506" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">Closed vs Open Workload, SharedArray</text>
+
+  <rect x="608" y="440" width="262" height="92" rx="12" fill="#172033" stroke="#334155" stroke-width="1.3"/>
+  <text x="624" y="464" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="12" font-weight="700">CH.04 – CH.05 · CHẨN ĐOÁN &amp; CI</text>
+  <text x="624" y="486" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="13" font-weight="600">4 Bottlenecks &amp; CI Variance</text>
+  <text x="624" y="506" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">Client k6 ↔ Server /metrics Correlation</text>
+
+  <rect x="888" y="440" width="264" height="92" rx="12" fill="#064E3B" fill-opacity="0.55" stroke="#10B981" stroke-width="1.5"/>
+  <text x="904" y="464" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="12" font-weight="700">CH.06 – CH.07 · RUNBOOK &amp; LAB</text>
+  <text x="904" y="486" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Pre-Flight, Cleanup &amp; 10 Tests</text>
+  <text x="904" y="506" fill="#D1FAE5" font-family="system-ui, sans-serif" font-size="11.5">X-Perf-Run-Id, Kill-Switch &amp; Live k6 CI</text>
+
+  <!-- Footer -->
+  <rect x="48" y="556" width="1104" height="96" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+  <text x="72" y="584" fill="#A78BFA" font-family="system-ui, sans-serif" font-size="13" font-weight="700">KỊCH BẢN #6 CHUẨN PRODUCTION: k6/multi-scenario.js</text>
+  <text x="72" y="608" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12.5">Chạy đồng thời 3 luồng tải (70% Browse Catalog + 25% Authenticated Checkout + Health Canary) dùng SharedArray không tràn RAM,</text>
+  <text x="72" y="630" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">áp Per-Endpoint SLO riêng từng API và tự động dọn sạch đơn hàng giả lập theo X-Perf-Run-Id trong teardown().</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="title-p5 desc-p5">
+  <title id="title-p5">Bản đồ Kiến trúc Multi-Scenario k6, Pre-Flight, Scoped Cleanup và CI Gate</title>
+  <desc id="desc-p5">Minh họa kiến trúc 3 scenario song song trong k6/multi-scenario.js, cơ chế X-Perf-Run-Id cleanup, Pre-Flight và Kill-Switch an toàn cho Staging.</desc>
+  <defs>
+    <linearGradient id="bg-p5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <marker id="arrow-p5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="680" rx="18" fill="url(#bg-p5)"/>
+  <rect x="0" y="0" width="1200" height="6" rx="3" fill="#10B981"/>
+
+  <!-- Header -->
+  <text x="48" y="54" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700">MULTI-SCENARIO k6 · PRE-FLIGHT SAFETY &amp; LIVE CI QUALITY GATE</text>
+  <text x="48" y="80" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">Kiến trúc vận hành hoàn chỉnh: SharedArray → 3 Scenarios Song Song → Per-Endpoint SLO → X-Perf-Run-Id Cleanup → Kill-Switch</text>
+
+  <!-- Top Architecture Flow -->
+  <rect x="48" y="106" width="1104" height="248" rx="14" fill="#111827" stroke="#334155" stroke-width="1.4"/>
+  <text x="72" y="136" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">1. KIẾN TRÚC THỰC THI k6/multi-scenario.js + PER-ENDPOINT SLO</text>
+
+  <!-- Col 1: SharedArray & Setup -->
+  <rect x="72" y="154" width="212" height="176" rx="10" fill="#172554" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="88" y="180" fill="#7DD3FC" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">DATA &amp; AUTH POOL</text>
+  <text x="88" y="204" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12">• SharedArray users.json</text>
+  <text x="88" y="224" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12">• SharedArray skus.json</text>
+  <text x="88" y="248" fill="#BAE6FD" font-family="system-ui, sans-serif" font-size="11.5">• setup(): Login 10 buyers</text>
+  <text x="88" y="268" fill="#BAE6FD" font-family="system-ui, sans-serif" font-size="11.5">• Gắn header định danh:</text>
+  <text x="88" y="288" fill="#FDE68A" font-family="ui-monospace, monospace" font-size="11.5">X-Perf-Run-Id: run-01</text>
+  <text x="88" y="312" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">100% synthetic .test data</text>
+
+  <line x1="284" y1="242" x2="314" y2="242" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-p5)"/>
+
+  <!-- Col 2: 3 Parallel Scenarios -->
+  <rect x="320" y="154" width="290" height="176" rx="10" fill="#1E293B" stroke="#A78BFA" stroke-width="1.5"/>
+  <text x="336" y="180" fill="#C4B5FD" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">3 SCENARIOS CHẠY SONG SONG</text>
+  <rect x="336" y="194" width="258" height="34" rx="6" fill="#0F172A" stroke="#38BDF8"/>
+  <text x="348" y="216" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5"><tspan fill="#38BDF8" font-weight="700">browse_catalog</tspan> · ramping-vus (70%)</text>
+  <rect x="336" y="236" width="258" height="34" rx="6" fill="#0F172A" stroke="#10B981"/>
+  <text x="348" y="258" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5"><tspan fill="#34D399" font-weight="700">checkout_flow</tspan> · open arrival-rate (25%)</text>
+  <rect x="336" y="278" width="258" height="34" rx="6" fill="#0F172A" stroke="#FBBF24"/>
+  <text x="348" y="300" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11.5"><tspan fill="#FBBF24" font-weight="700">health_canary</tspan> · 1 VU liên tục (5%)</text>
+
+  <line x1="610" y1="242" x2="640" y2="242" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-p5)"/>
+
+  <!-- Col 3: Per-Endpoint SLO Thresholds -->
+  <rect x="646" y="154" width="238" height="176" rx="10" fill="#0B2219" stroke="#10B981" stroke-width="1.5"/>
+  <text x="662" y="180" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">PER-ENDPOINT SLO GATE</text>
+  <text x="662" y="208" fill="#F0FDF4" font-family="system-ui, sans-serif" font-size="12">• catalog: p95 &lt; 120 ms</text>
+  <text x="662" y="232" fill="#F0FDF4" font-family="system-ui, sans-serif" font-size="12">• search: p95 &lt; 150 ms</text>
+  <text x="662" y="256" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="12">• checkout: p95 &lt; 200 ms</text>
+  <text x="662" y="278" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="12">  và p99 &lt; 350 ms</text>
+  <text x="662" y="304" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="12">• health: p95 &lt; 50 ms</text>
+
+  <line x1="884" y1="242" x2="914" y2="242" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-p5)"/>
+
+  <!-- Col 4: Cleanup & CI -->
+  <rect x="920" y="154" width="208" height="176" rx="10" fill="#1E1B4B" stroke="#A78BFA" stroke-width="1.5"/>
+  <text x="936" y="180" fill="#DDD6FE" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">CLEANUP &amp; LIVE CI</text>
+  <text x="936" y="208" fill="#E0E7FF" font-family="system-ui, sans-serif" font-size="12">• teardown(): Gọi</text>
+  <text x="936" y="228" fill="#7DD3FC" font-family="ui-monospace, monospace" font-size="11">/qa/perf-cleanup</text>
+  <text x="936" y="252" fill="#E0E7FF" font-family="system-ui, sans-serif" font-size="12">• syntheticOrderCount = 0</text>
+  <text x="936" y="278" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="12">• 10/10 Harness Tests</text>
+  <text x="936" y="302" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="12">• Live k6 Binary trên CI ✓</text>
+
+  <!-- Bottom Left: Pre-Flight 6-Point Checklist -->
+  <rect x="48" y="378" width="540" height="274" rx="14" fill="#111827" stroke="#334155" stroke-width="1.4"/>
+  <text x="72" y="410" fill="#34D399" font-family="system-ui, sans-serif" font-size="14" font-weight="700">2. PRE-FLIGHT CHECKLIST (TRƯỚC KHI CHẠY TẢI 30–60 PHÚT)</text>
+  <text x="72" y="442" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12.5">1. <tspan fill="#6EE7B7" font-weight="700">SRE / DevOps Approval:</tspan> Đặt lịch #perf-war-room, tránh tưởng DDoS.</text>
+  <text x="72" y="472" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12.5">2. <tspan fill="#6EE7B7" font-weight="700">Cô lập Staging:</tspan> Xác nhận DB/Redis/NAT không dùng chung Production.</text>
+  <text x="72" y="502" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12.5">3. <tspan fill="#6EE7B7" font-weight="700">WAF / Rate-Limit Allowlist:</tspan> Mở tạm theo IP/Header có thời hạn tự hủy.</text>
+  <text x="72" y="532" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12.5">4. <tspan fill="#6EE7B7" font-weight="700">Load Generator Check:</tspan> Kiểm tra RAM, CPU và tăng ulimit -n ≥ 65535.</text>
+  <text x="72" y="562" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12.5">5. <tspan fill="#6EE7B7" font-weight="700">Monitoring &amp; Logs:</tspan> Mở sẵn Grafana/APM trước khi bấm k6 run.</text>
+  <text x="72" y="592" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12.5">6. <tspan fill="#6EE7B7" font-weight="700">Rollback &amp; Cleanup:</tspan> Đã test thử teardown() xóa đúng X-Perf-Run-Id.</text>
+  <text x="72" y="628" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5">Xem Runbook đầy đủ tại: docs/07-pre-flight-and-production-runbook.md</text>
+
+  <!-- Bottom Right: Kill-Switch Criteria -->
+  <rect x="612" y="378" width="540" height="274" rx="14" fill="#1F1215" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="636" y="410" fill="#FCA5A5" font-family="system-ui, sans-serif" font-size="14" font-weight="700">3. TIÊU CHÍ KILL-SWITCH (DỪNG TEST KHẨN CẤP NGAY LẬP TỨC)</text>
+  <text x="636" y="444" fill="#FEE2E2" font-family="system-ui, sans-serif" font-size="12.5">⛔ <tspan font-weight="700">Error Rate 5xx &gt; 5%</tspan> kéo dài liên tục trên 60 giây (vượt abortOnFail).</text>
+  <text x="636" y="476" fill="#FEE2E2" font-family="system-ui, sans-serif" font-size="12.5">⛔ <tspan font-weight="700">Database CPU &gt; 90%</tspan> hoặc Disk IOPS / Connection Pool chạm trần 100%.</text>
+  <text x="636" y="508" fill="#FEE2E2" font-family="system-ui, sans-serif" font-size="12.5">⛔ <tspan font-weight="700">Cảnh báo ảnh hưởng chéo</tspan> tới môi trường UAT / dịch vụ đối tác dùng chung.</text>
+  <text x="636" y="540" fill="#FEE2E2" font-family="system-ui, sans-serif" font-size="12.5">⛔ <tspan font-weight="700">Load Generator cạn tài nguyên</tspan> (CPU &gt; 85%, kết quả đo không còn giá trị).</text>
+
+  <rect x="636" y="568" width="492" height="62" rx="10" fill="#0F172A" stroke="#DC2626"/>
+  <text x="654" y="594" fill="#F87171" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Tự động hóa trong k6 Thresholds:</text>
+  <text x="654" y="616" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="11.5">http_req_failed: [{ threshold: 'rate&lt;0.05', abortOnFail: true }]</text>
+</svg>

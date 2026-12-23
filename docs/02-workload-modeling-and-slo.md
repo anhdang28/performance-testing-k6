@@ -1,5 +1,7 @@
 # 02 — Workload Modeling & Defining SLI / SLO / SLA
 
+![Bản đồ Lời nói dối của Average Latency, Little's Law và SLI/SLO/SLA](../assets/map-02-average-lie-percentiles-and-littles-law.svg)
+
 > **Mục tiêu chương này:** Biến những con số kinh doanh mơ hồ (*"hôm Flash Sale chắc đông gấp mấy lần bình thường"*) thành **Workload Model** có cơ sở toán học rõ ràng cho `MiniShop`, phân biệt rạch ròi **SLI vs SLO vs SLA**, thiết lập bảng SLO định lượng và nhận diện các Anti-Patterns phổ biến nhất khi thiết kế tải.
 
 ---

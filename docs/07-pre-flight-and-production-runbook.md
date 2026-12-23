@@ -1,5 +1,7 @@
 # 07 — Pre-Flight Checklist & Production Load Testing Runbook
 
+![Bản đồ Kiến trúc Multi-Scenario k6, Pre-Flight Safety và Kill-Switch](../assets/map-05-multi-scenario-preflight-and-ci-gate.svg)
+
 > **Tài liệu vận hành thực chiến cho QA Engineer:** Viết kịch bản k6 chạy mượt trên máy cá nhân mới chỉ đi được 50% chặng đường. 50% còn lại quyết định sự khác biệt giữa một bài kiểm thử chuyên nghiệp và một **sự cố sập Staging ngoài ý muốn** nằm ở kỷ luật **Pre-Flight**, kiểm soát **Load Generator**, gắn nhãn dữ liệu giả lập (`X-Perf-Run-Id`), quy trình dọn dẹp an toàn (`teardown()`), và bộ tiêu chí **Kill-Switch** dừng test khẩn cấp.
 
 ---

@@ -1,5 +1,7 @@
 # 04 — Senior QA Bottleneck Diagnosis (Correlating Client & Server Telemetry)
 
+![Bản đồ Chẩn đoán 4 Loại Bottleneck Kinh điển](../assets/map-04-four-bottleneck-diagnosis-curves.svg)
+
 > **Mục tiêu chương này:** Nâng tầm kỹ năng từ *"người chạy tool báo lỗi p95 chậm"* lên **Staff QA có khả năng khoanh vùng nguyên nhân gốc rễ (Root-Cause Diagnosis)**. Bạn sẽ học cách đối chiếu chỉ số phía Client (k6) với chỉ số phía Server (`/metrics` trên [`target-app/server.mjs`](../target-app/server.mjs)) để bắt chính xác 4 kịch bản sự cố kinh điển: `slow_db`, `pool_exhaust`, `memory_leak`, và **Load Generator Saturation Trap**.
 
 ---

@@ -7,7 +7,7 @@ const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
 
 const IGNORED_DIRS = new Set(['node_modules', '.git', 'reports']);
-const TEXT_EXTENSIONS = new Set(['.md', '.js', '.mjs', '.json', '.yml', '.yaml']);
+const TEXT_EXTENSIONS = new Set(['.md', '.js', '.mjs', '.json', '.yml', '.yaml', '.svg']);
 
 const REQUIRED_K6_SCRIPTS = [
   'k6/smoke.js',
@@ -304,11 +304,23 @@ function validateHygieneAndLeakage(filePath, content, errors) {
   }
 }
 
+function validateSvgHygiene(filePath, content, errors) {
+  const relativeFile = rel(filePath);
+  const trimmed = content.trim();
+  if (!trimmed.startsWith('<svg') || !trimmed.endsWith('</svg>')) {
+    errors.push(`${relativeFile} — SVG file must start with <svg and end with </svg>.`);
+  }
+  if (/<script\b/i.test(trimmed)) {
+    errors.push(`${relativeFile} — Embedded <script> tag detected inside SVG.`);
+  }
+}
+
 function main() {
   const allFiles = collectFiles(REPO_ROOT);
   const errors = [];
 
   let markdownCount = 0;
+  let svgCount = 0;
   let scannedTextCount = 0;
 
   for (const filePath of allFiles) {
@@ -324,6 +336,9 @@ function main() {
     if (ext === '.md') {
       markdownCount += 1;
       validateMarkdownFile(filePath, content, errors);
+    } else if (ext === '.svg') {
+      svgCount += 1;
+      validateSvgHygiene(filePath, content, errors);
     }
   }
 
@@ -339,7 +354,7 @@ function main() {
   }
 
   console.log(
-    `[verify] PASS — Checked ${scannedTextCount} text files (${markdownCount} Markdown docs), ${REQUIRED_K6_SCRIPTS.length} k6 scripts, and ${REQUIRED_K6_DATA_FILES.length} k6 data files with 0 issues.`,
+    `[verify] PASS — Checked ${scannedTextCount} text files (${markdownCount} Markdown docs, ${svgCount} SVG maps), ${REQUIRED_K6_SCRIPTS.length} k6 scripts, and ${REQUIRED_K6_DATA_FILES.length} k6 data files with 0 issues.`,
   );
 }
 

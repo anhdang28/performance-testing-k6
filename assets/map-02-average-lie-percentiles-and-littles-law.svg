@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="title-p2 desc-p2">
+  <title id="title-p2">Bản đồ Lời nói dối của Average Latency vs p50/p95/p99, Little's Law và SLI/SLO/SLA</title>
+  <desc id="desc-p2">Minh họa ví dụ số học chứng minh Average che giấu Tail Latency p95/p99, công thức Little's Law và mô hình phân tầng SLI, SLO, SLA.</desc>
+  <defs>
+    <linearGradient id="bg-p2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="680" rx="18" fill="url(#bg-p2)"/>
+  <rect x="0" y="0" width="1200" height="6" rx="3" fill="#38BDF8"/>
+
+  <!-- Header -->
+  <text x="48" y="54" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700">TẠI SAO AVERAGE NÓI DỐI · LITTLE'S LAW &amp; SLI / SLO / SLA</text>
+  <text x="48" y="80" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">Mọi con số hiệu năng trên MiniShop đều dựa trên phân vị đuôi (p95/p99) và toán học hàng đợi — không cảm tính</text>
+
+  <!-- Left Panel: The Average Latency Lie -->
+  <rect x="48" y="106" width="560" height="340" rx="14" fill="#111827" stroke="#334155" stroke-width="1.4"/>
+  <text x="72" y="138" fill="#F87171" font-family="system-ui, sans-serif" font-size="14" font-weight="700">1. VÍ DỤ SỐ HỌC: 100 REQUESTS CHECKOUT TRÊN MINISHOP</text>
+  <text x="72" y="160" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12.5">95 requests nhanh (40 ms) + 5 requests dính lock DB chậm (1,800 ms)</text>
+
+  <!-- Visual Horizontal Bars -->
+  <text x="72" y="200" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">p50 (Trung vị)</text>
+  <rect x="210" y="184" width="28" height="22" rx="5" fill="#10B981"/>
+  <text x="246" y="200" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">40 ms</text>
+
+  <text x="72" y="242" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Average (TB)</text>
+  <rect x="210" y="226" width="80" height="22" rx="5" fill="#F59E0B"/>
+  <text x="298" y="242" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">128 ms</text>
+  <text x="372" y="242" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="12" font-weight="600">← NÓI DỐI! (Tưởng đạt SLO)</text>
+
+  <text x="72" y="284" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">p95 / p99</text>
+  <rect x="210" y="268" width="265" height="22" rx="5" fill="#EF4444"/>
+  <text x="486" y="284" fill="#FCA5A5" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">1,800 ms!</text>
+
+  <!-- SLO Line cleanly in the gap between 128ms and right annotation -->
+  <line x1="358" y1="176" x2="358" y2="306" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="368" y="320" fill="#7DD3FC" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">Ngưỡng SLO: p95 &lt; 200 ms</text>
+
+  <!-- Takeaway Box -->
+  <rect x="72" y="340" width="512" height="84" rx="10" fill="#1F1215" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="88" y="366" fill="#FCA5A5" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Kết luận cho QA Engineer:</text>
+  <text x="88" y="388" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• 5% khách bị treo gần 2 giây là khách thanh toán giá trị cao nhất.</text>
+  <text x="88" y="408" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Luôn đặt k6 Threshold theo p95 &amp; p99 — KHÔNG dùng avg làm cổng release.</text>
+
+  <!-- Right Panel: Little's Law & Workload Mix -->
+  <rect x="632" y="106" width="520" height="340" rx="14" fill="#111827" stroke="#334155" stroke-width="1.4"/>
+  <text x="656" y="138" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="14" font-weight="700">2. ĐỊNH LUẬT LITTLE (LITTLE'S LAW) &amp; THINK TIME</text>
+
+  <!-- Formula Box -->
+  <rect x="656" y="156" width="472" height="68" rx="10" fill="#172554" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="892" y="185" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">VUs = RPS × (ResponseTime + ThinkTime)</text>
+  <text x="892" y="210" text-anchor="middle" fill="#BAE6FD" font-family="system-ui, sans-serif" font-size="12">Ví dụ: Mục tiêu 50 RPS, RT = 0.2s, ThinkTime = 1.8s → Cần 50 × 2.0 = 100 VUs</text>
+
+  <!-- Traffic Mix 70 / 20 / 10 -->
+  <text x="656" y="256" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Phân bổ tải thực tế MiniShop (Workload Mix):</text>
+  <rect x="656" y="272" width="330" height="30" rx="6" fill="#0284C7"/>
+  <text x="821" y="292" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">70% Browse / Catalog</text>
+  <rect x="990" y="272" width="94" height="30" rx="6" fill="#10B981"/>
+  <text x="1037" y="292" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">20% Search</text>
+  <rect x="1088" y="272" width="40" height="30" rx="6" fill="#F59E0B"/>
+  <text x="1108" y="292" text-anchor="middle" fill="#0F172A" font-family="system-ui, sans-serif" font-size="11" font-weight="800">10%</text>
+
+  <rect x="656" y="320" width="472" height="104" rx="10" fill="#1E293B" stroke="#475569"/>
+  <text x="674" y="346" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">⚠ Cảnh báo thiếu Think Time (sleep):</text>
+  <text x="674" y="368" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Quên sleep() biến 100 VUs thành máy bắn DDoS 500+ RPS bất thực tế.</text>
+  <text x="674" y="388" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Luôn thêm Think Time mô phỏng khách đọc sản phẩm (1–3s).</text>
+  <text x="674" y="408" fill="#7DD3FC" font-family="system-ui, sans-serif" font-size="12">• Nhân hệ số Flash Sale 5x–10x khi thiết kế kịch bản Spike Test.</text>
+
+  <!-- Bottom Panel: SLI / SLO / SLA -->
+  <rect x="48" y="468" width="1104" height="184" rx="14" fill="#111827" stroke="#334155" stroke-width="1.4"/>
+  <text x="72" y="498" fill="#34D399" font-family="system-ui, sans-serif" font-size="14" font-weight="700">3. PHÂN BIỆT SLI · SLO · SLA &amp; ERROR BUDGET (CHƯƠNG 02)</text>
+
+  <rect x="72" y="516" width="336" height="114" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="90" y="542" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">SLI — Chỉ số Đo được (Indicator)</text>
+  <text x="90" y="566" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Tỷ lệ request Checkout trả về &lt; 200ms</text>
+  <text x="90" y="586" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">và không lỗi 5xx trong cửa sổ 30 ngày.</text>
+  <text x="90" y="612" fill="#7DD3FC" font-family="system-ui, sans-serif" font-size="11.5">Ví dụ thực tế đo được: 99.6%</text>
+
+  <rect x="432" y="516" width="336" height="114" rx="10" fill="#1E293B" stroke="#10B981" stroke-width="1.2"/>
+  <text x="450" y="542" fill="#34D399" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">SLO — Mục tiêu Nội bộ (Objective)</text>
+  <text x="450" y="566" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Cam kết kỹ thuật của Team: SLI ≥ 99.5%</text>
+  <text x="450" y="586" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">⇒ Error Budget cho phép = 0.5% lỗi.</text>
+  <text x="450" y="612" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="11.5">Ánh xạ thẳng thành k6 thresholds!</text>
+
+  <rect x="792" y="516" width="336" height="114" rx="10" fill="#1E293B" stroke="#A78BFA" stroke-width="1.2"/>
+  <text x="810" y="542" fill="#C4B5FD" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">SLA — Hợp đồng Pháp lý (Agreement)</text>
+  <text x="810" y="566" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Cam kết với đối tác/khách hàng (≥ 99.0%)</text>
+  <text x="810" y="586" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">kèm điều khoản đền bù tài chính nếu vỡ.</text>
+  <text x="810" y="612" fill="#DDD6FE" font-family="system-ui, sans-serif" font-size="11.5">Luôn đặt SLO chặt hơn SLA để kịp cứu!</text>
+</svg>

@@ -2,8 +2,11 @@
 
 [![CI Verification](https://github.com/anhdang28/performance-testing-k6/actions/workflows/verify.yml/badge.svg)](https://github.com/anhdang28/performance-testing-k6/actions/workflows/verify.yml)
 [![k6](https://img.shields.io/badge/load%20testing-k6-7D64FF?logo=k6&logoColor=white)](https://k6.io/)
+[![Visual Maps](https://img.shields.io/badge/Visual%20Maps-Hero%20%2B%205%20SVG%20Maps-7c3aed)](#bản-đồ-kiến-trúc--hình-ảnh-minh-họa-visual-maps)
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+
+![Performance Engineering, Grafana k6 Load Testing and Bottleneck Diagnosis Banner](./assets/hero-performance-testing-banner.jpg)
 
 > **Bộ thực hành Performance Engineering & Load Testing chuẩn Production dành cho QA Engineer**, xây dựng xoay quanh hệ thống thương mại điện tử mô phỏng **`MiniShop`**. Từ thiết kế Workload Modeling, `SharedArray` data pool, Multi-Scenario + Per-Endpoint SLOs, gắn nhãn dữ liệu `X-Perf-Run-Id` kèm `teardown()` dọn dẹp an toàn, chẩn đoán 4 loại bottleneck kinh điển cho đến tích hợp Performance Gate vào GitHub Actions CI.
 
@@ -20,6 +23,20 @@ Phần lớn kiểm thử tự động (Unit, API, E2E) chỉ trả lời câu h
 - Thiếu quy trình **Pre-Flight**, không dùng `SharedArray` làm tràn RAM Load Generator, hoặc không dọn dẹp dữ liệu synthetic sau khi test làm ô nhiễm môi trường Staging.
 
 Repository này cung cấp một **phòng thí nghiệm khép kín, tái lập 100%** (reproducible lab) giúp QA Engineer có thể clone và áp dụng trực tiếp mẫu kịch bản vào dự án thật với **Fault Injection**, **Authenticated Multi-Scenario Load**, **Scoped Teardown Cleanup** và **Server-side Telemetry (`/metrics`)**.
+
+---
+
+## Bản đồ Kiến trúc & Hình ảnh Minh họa (Visual Maps)
+
+![Bản đồ 5 Hình dạng Tải và Lộ trình Performance Testing k6](./assets/map-01-five-load-profiles-and-roadmap.svg)
+
+| Bản đồ trực quan (`assets/`) | Phạm vi minh họa | Xem trực tiếp trong chương |
+| :--- | :--- | :--- |
+| **[map-01-five-load-profiles-and-roadmap.svg](./assets/map-01-five-load-profiles-and-roadmap.svg)** | 5 đồ thị hình dạng tải (**Smoke · Load · Stress · Spike · Soak**) & lộ trình 7 chương + 6 script k6 | [Chương 01](./docs/01-performance-testing-for-qa.md) |
+| **[map-02-average-lie-percentiles-and-littles-law.svg](./assets/map-02-average-lie-percentiles-and-littles-law.svg)** | Ví dụ số học **Average Lie (`128ms`) vs `p95`/`p99` (`1,800ms`)**, **Little's Law** & phân tầng **SLI / SLO / SLA** | [Chương 02](./docs/02-workload-modeling-and-slo.md) |
+| **[map-03-closed-vs-open-workload-coordinated-omission.svg](./assets/map-03-closed-vs-open-workload-coordinated-omission.svg)** | So sánh **Closed Workload (`ramping-vus`)** vs **Open Workload (`constant-arrival-rate`)** chống **Coordinated Omission** & vòng đời 4 giai đoạn k6 | [Chương 03](./docs/03-k6-architecture-and-thresholds.md) |
+| **[map-04-four-bottleneck-diagnosis-curves.svg](./assets/map-04-four-bottleneck-diagnosis-curves.svg)** | Ma trận chẩn đoán 2 chiều (**Client k6 ↔ Server `/metrics`**) cho `slow_db`, `pool_exhaust`, `memory_leak` & **Load Generator Saturation Trap** | [Chương 04](./docs/04-bottleneck-diagnosis.md) |
+| **[map-05-multi-scenario-preflight-and-ci-gate.svg](./assets/map-05-multi-scenario-preflight-and-ci-gate.svg)** | Kiến trúc **`k6/multi-scenario.js`** (`SharedArray`, 3 scenarios, Per-Endpoint SLO, `X-Perf-Run-Id` cleanup), **Pre-Flight 6 điểm** & **Kill-Switch** | [Chương 07](./docs/07-pre-flight-and-production-runbook.md) |
 
 ---
 
@@ -179,6 +196,13 @@ performance-testing-k6/
 ├── .github/
 │   └── workflows/
 │       └── verify.yml                         # CI workflow: validator + 10 tests + real k6 smoke & multi-scenario
+├── assets/
+│   ├── hero-performance-testing-banner.jpg    # Ảnh minh họa Performance Engineering & Grafana k6 (16:9)
+│   ├── map-01-five-load-profiles-and-roadmap.svg
+│   ├── map-02-average-lie-percentiles-and-littles-law.svg
+│   ├── map-03-closed-vs-open-workload-coordinated-omission.svg
+│   ├── map-04-four-bottleneck-diagnosis-curves.svg
+│   └── map-05-multi-scenario-preflight-and-ci-gate.svg
 ├── docs/
 │   ├── 01-performance-testing-for-qa.md
 │   ├── 02-workload-modeling-and-slo.md

@@ -1,5 +1,7 @@
 # 03 — k6 Architecture, Workload Executors & Quality Gate Thresholds
 
+![Bản đồ Closed vs Open Workload, Coordinated Omission và Vòng đời k6](../assets/map-03-closed-vs-open-workload-coordinated-omission.svg)
+
 > **Mục tiêu chương này:** Hiểu sâu cách k6 vận hành bên dưới để viết kịch bản tải chính xác như một Performance Engineer: phân biệt **Closed Workload vs Open Workload**, tránh cái bẫy kinh điển **Coordinated Omission**, thiết kế **Custom Metrics**, dùng **Thresholds** làm CI Quality Gate tự động, và xuất báo cáo chuẩn hóa bằng `handleSummary()`.
 
 ---
